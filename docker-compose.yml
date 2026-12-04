@@ -1,0 +1,25 @@
+services:
+  app:
+    build: .
+    env_file: .env
+    environment:
+      SEARXNG_URL: http://searxng:8080
+      DATABASE_PATH: /data/app.db
+      UPLOAD_DIR: /data/uploads
+    ports:
+      - "3000:3000"
+    volumes:
+      - lead-data:/data
+    restart: unless-stopped
+    depends_on:
+      - searxng
+
+  # Free, self-hosted web search used to find company websites and public profiles.
+  searxng:
+    image: searxng/searxng:latest
+    volumes:
+      - ./searxng/settings.yml:/etc/searxng/settings.yml:ro
+    restart: unless-stopped
+
+volumes:
+  lead-data:

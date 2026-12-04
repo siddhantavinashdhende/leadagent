@@ -1,0 +1,49 @@
+{
+  "name": "lead-agent",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Autonomous B2B prospecting and outreach agent with a responsive web dashboard.",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "setup": "tsx scripts/setup.ts",
+    "dev": "concurrently -k -n web,agent -c blue,green \"next dev\" \"tsx watch --clear-screen=false worker/index.ts\"",
+    "build": "next build",
+    "start": "concurrently -k -n web,agent -c blue,green \"next start\" \"tsx worker/index.ts\"",
+    "start:web": "next start",
+    "start:agent": "tsx worker/index.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.132.1",
+    "cheerio": "^1.2.0",
+    "concurrently": "^10.0.6",
+    "imapflow": "^2.3.0",
+    "libphonenumber-js": "^1.13.15",
+    "mailparser": "^3.9.37",
+    "next": "^16.4.0",
+    "nodemailer": "^10.0.16",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "robots-parser": "^3.0.1",
+    "tsx": "^4.23.15",
+    "undici": "^8.11.2",
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.3",
+    "@types/mailparser": "^3.9.0",
+    "@types/node": "^26.6.4",
+    "@types/nodemailer": "^8.0.2",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@types/smtp-server": "^3.5.13",
+    "playwright-core": "^1.64.0",
+    "smtp-server": "^3.19.18",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^5.9.3"
+  }
+}
